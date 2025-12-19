@@ -1,0 +1,354 @@
+/* Стили для виджетов */
+/* Общий базовый стиль для всех виджетов */
+.widget {
+  /* Фиксированная ширина */
+  width: 403px; 
+  
+  /* Гарантирует, что padding не увеличит ширину больше 300px */
+  box-sizing: border-box; 
+  
+  /* Предотвращает сужение виджетов в flex-контейнере */
+  flex-shrink: 0; 
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px; /* Чуть более современные скругления */
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  position: relative;
+  min-width: 250px;
+  cursor: grab; /* Показываем, что можно тащить */
+}
+
+/* Эффект при перетаскивании (применяется ко ВСЕМ виджетам) */
+.widget.dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  cursor: grabbing;
+}
+
+/* Заголовок виджета (если есть) */
+.widget-header {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+/* Кнопка удаления внутри виджета */
+.remove-btn {
+  background: #ffeded;
+  color: #ff5c5c;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-btn:hover {
+  background: #ff5c5c;
+  color: white;
+}
+
+.todo-widget.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Стили для поля ввода и кнопки */
+.todo-widget input {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  font-style: normal;
+  width: calc(100% - 68px);
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  font-style: normal;
+  padding: 4px 12px;
+  margin-top: 12px;
+  background-color: #79c3d8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #10aed3;
+}
+button:active {
+  background-color: #0966c1;
+}
+/* 1. Обнуляем контейнер */
+.task-list {
+    list-style: none;
+    padding: 0 !important; /* Убираем стандартные отступы браузера */
+    margin: 16px 0 0 0 !important;
+    width: 100%;
+}
+
+/* 2. Строка задачи: жесткое выравнивание */
+.task-item {
+    display: grid; /* Используем Grid для идеального выравнивания колонок */
+    grid-template-columns: 24px 1fr 24px; /* Колонки: Кнопка | Текст | Удаление */
+    align-items: center; /* Центрируем всё по вертикали */
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    min-height: 40px; /* Фиксированная минимальная высота строки */
+}
+
+/* 3. Кнопка-галочка: убираем все старые стили кнопок */
+.check-btn {
+    all: unset; /* Сбрасываем все системные стили кнопок */
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #eeab8a;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.check-btn.active {
+    background-color: #eeab8a;
+}
+
+.check-btn::after {
+    content: '✓';
+    color: #fff;
+    font-size: 14px;
+    display: none;
+}
+
+.check-btn.active::after {
+    display: block;
+}
+
+/* 4. Текст задачи: ровняем по левому краю */
+.task-text {
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap; /* Запрещаем перенос, если нужно строго в одну строку */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Три точки, если текст слишком длинный */
+    text-align: left;
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    color: #bbb;
+}
+
+/* 5. Кнопка удаления: фиксированный размер */
+.delete-task {
+    all: unset;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 22px;
+    transition: color 0.2s;
+}
+
+.delete-task:hover {
+    color: #eeab8a;
+}
+
+.add-task-btn {
+	font-family: "Open Sans", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    font-style: normal;
+	border-radius: 4px;
+    padding: 8px 12px;
+    background-color: #8ce5b1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background-color 0.2s;
+	margin: 20px;
+}
+.add-task-btn:hover {
+	background-color: #10a580;
+}
+.add-task-btn:active {
+	background-color: #145944;
+}
+
+/* Стили для перетаскивания */
+[draggable="true"] {
+  cursor: grab;
+}
+
+[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.quote-text {
+  width: 370px;
+  font-style: italic;
+  color: #555;
+}
+
+.weather-temp {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+.weather-city {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+.weather-desc {
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.villager-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.villager-img {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    border: 2px solid #e8dcb8;
+}
+
+.villager-info strong {
+    display: block;
+    color: #4b3f33;
+    font-size: 1.1em;
+}
+
+.villager-type {
+    font-size: 0.8em;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.villager-phrase {
+    margin: 5px 0 0;
+    font-style: italic;
+    color: #6d963c;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background-color: #eeab8a;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    transition: transform 0.2s, background-color 0.2s;
+    z-index: 10;
+    padding: 0;
+    margin: 0;
+}
+
+.cat-widget {
+    min-height: 250px;
+    text-align: center;
+}
+
+.cat-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Квадратное или обрезанное фото без искажений */
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+.new-cat-btn {
+    background-color: #eeab8a; /* Тот самый цвет, что у кнопки удаления */
+    font-size: 14px;
+    padding: 8px 16px;
+    margin-top: 0;
+    width: 100%;
+}
+
+.cat-img {
+    width: 100%;
+    height: 200px; /* Фиксированная высота обязательна! */
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #f0f0f0; /* Серый фон, пока грузится */
+    display: block;
+    margin-bottom: 10px;
+    transition: opacity 0.3s ease; /* Плавное появление */
+}
+
+/* Эффект мерцания загрузки */
+.weather-loading {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+
+.new-cat-btn:hover {
+    background-color: #d99a7a;
+}
+
+.remove-btn:hover {
+    background-color: #d99a7a; /* Чуть темнее при наведении */
+    transform: scale(1.1);
+}
+
+.remove-btn:active {
+    transform: scale(0.9);
+}
+
+/* Чтобы кнопка не мешала перетаскиванию */
+.remove-btn {
+    pointer-events: auto !important;
+}

@@ -1,0 +1,148 @@
+/* Основные стили для хедера */
+.header {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hinfo{
+  display: flex;
+  flex-direction: row;
+  gap: 2vw;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+/* Стили для логотипа */
+.logo {
+  height: 150px; /* Размер логотипа */
+  object-fit: cover; /* Сохраняет пропорции изображения */
+  padding: 20px;
+  align-self: center;
+}
+
+/* Стили для подписи */
+.tagline {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #333333;
+  text-align: center;
+  margin: 10px;
+}
+
+.header-controls {
+    position: relative; /* Чтобы выпадающая форма позиционировалась относительно кнопки */
+}
+
+/* Стили для формы, чтобы она всплывала под кнопкой */
+.widget-form {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+	border: 1px solid #e1e4e8;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.widget-form.hidden {
+    display: none;
+}
+
+
+.preloader {
+    pointer-events: none;
+}
+
+#show-widget-form.btn-add {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    font-style: normal;
+	border-radius: 4px;
+    padding: 8px 12px;
+    background-color: #8ce5b1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background-color 0.2s;
+	margin: 20px;
+}
+
+#show-widget-form:hover {
+    background-color: #10a580;
+}
+#show-widget-form:active {
+    background-color: #145944;
+}
+
+#widget-type {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.widget-options {
+	background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.widget-options label {
+    display: block;
+    font-weight: 500;
+}
+
+.widget-options input,
+.widget-options textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#add-widget, #cancel-widget {
+    padding: 8px 15px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#add-widget {
+    background-color: #28a745;
+    color: white;
+}
+
+#add-widget:hover {
+    background-color: #218838;
+}
+
+#cancel-widget {
+    background-color: #eeab8a;
+    color: white;
+}
+
+#cancel-widget:hover {
+    background-color: #eeab8a;
+}

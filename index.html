@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACNH</title>
+    <link rel="stylesheet" href="styles/main.css">
+	<link rel="stylesheet" href="styles/components.css">
+	    <link rel="stylesheet" href="styles/header.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Seymour+One&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+    <div class="hinfo">
+        <img src="images/icons/logo.png" alt="Логотип" class="logo">
+        <h1 class="tagline">Трекер прогресса для игры<br>Animal Crossing: New Horizons</h1>
+    </div>
+
+    <!-- Кнопка и форма теперь здесь -->
+    <div class="header-controls">
+        <button id="show-widget-form" class="btn-add">Добавить виджет</button>
+        
+        <div class="widget-form hidden">
+            <select id="widget-type">
+                <option value="">Тип виджета</option>
+                <option value="todo">To-Do список</option>
+                <option value="quote">Цитата дня</option>
+                <option value="weather">Погода</option>
+				<option value="other">Житель</option>
+				<option value="cat">Котик</option>
+            </select>
+            
+            <!-- Сюда JS будет вставлять поля (input) -->
+            <div id="widget-options" class="hidden"></div>
+
+            <div class="form-actions">
+                <button id="add-widget">OK</button>
+                <button id="cancel-widget">Отмена</button>
+            </div>
+        </div>
+    </div>
+    </header>
+    <div class="dashboard" id="dashboard">
+    </div>
+	<script type="module" src="js/main.js"></script>
+	<div class="preloader">
+      <div class="preloader-content">
+        <div class="loader-animation">
+          <div class="loader-circle"></div>
+          <div class="loader-circle"></div>
+          <div class="loader-circle"></div>
+        </div>
+      </div>
+    </div>
+    <script src="js/loading.js"></script>
+</body>
+</html>
